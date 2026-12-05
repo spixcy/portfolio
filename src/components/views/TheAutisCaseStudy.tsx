@@ -1,4 +1,6 @@
 import { useEffect, useState, type CSSProperties } from 'react';
+import { Box, CodeXml } from 'lucide-react';
+import { SiCplusplus, SiHtml5, SiUnity } from '@icons-pack/react-simple-icons';
 
 const itchEmbed = {
   src: 'https://itch.io/embed-upload/18985616?color=ffffff',
@@ -91,11 +93,11 @@ export function TheAutisCaseStudy() {
         <div className="autis-build-notes">
           <div className="autis-notes-heading"><div><p className="autis-kicker">TOOLS & TECHNOLOGY</p><h3>What went into the build.</h3></div><span>DEV / STACK</span></div>
           <div className="autis-tech-grid">
-            <div className="autis-tech-tile"><span className="autis-tech-icon">◈</span><span className="autis-tech-label">ENGINE</span><strong>Unity</strong></div>
-            <div className="autis-tech-tile"><span className="autis-tech-icon">{ }</span><span className="autis-tech-label">LANGUAGE</span><strong>C#</strong></div>
-            <div className="autis-tech-tile"><span className="autis-tech-icon">&lt;/&gt;</span><span className="autis-tech-label">LANGUAGE</span><strong>C3 · C++</strong></div>
-            <div className="autis-tech-tile"><span className="autis-tech-icon">✳</span><span className="autis-tech-label">RENDERING</span><strong>Shaders</strong></div>
-            <div className="autis-tech-tile"><span className="autis-tech-icon">▣</span><span className="autis-tech-label">PLATFORM</span><strong>HTML5</strong></div>
+            <div className="autis-tech-tile"><span className="autis-tech-icon"><SiUnity size={42} aria-hidden="true" /></span><span className="autis-tech-label">ENGINE</span><strong>Unity</strong></div>
+            <div className="autis-tech-tile"><span className="autis-tech-icon autis-tech-letter-icon" aria-hidden="true">C#</span><span className="autis-tech-label">LANGUAGE</span><strong>C#</strong></div>
+            <div className="autis-tech-tile"><span className="autis-tech-icon autis-tech-pair-icon" aria-hidden="true"><CodeXml size={34} /><SiCplusplus size={28} /></span><span className="autis-tech-label">LANGUAGE</span><strong>C3 · C++</strong></div>
+            <div className="autis-tech-tile"><span className="autis-tech-icon"><Box size={42} strokeWidth={1.8} aria-hidden="true" /></span><span className="autis-tech-label">RENDERING</span><strong>Shaders</strong></div>
+            <div className="autis-tech-tile"><span className="autis-tech-icon"><SiHtml5 size={42} aria-hidden="true" /></span><span className="autis-tech-label">PLATFORM</span><strong>HTML5</strong></div>
           </div>
         </div>
       </section>

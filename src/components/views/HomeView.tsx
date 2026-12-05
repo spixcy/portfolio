@@ -37,7 +37,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
 
       {/* 4-Across Featured Project Cards */}
       <div className="w-full my-auto py-2">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4.5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4.5">
           {featuredProjects.slice(0, 4).map((project) => (
             <div
               key={project.id}
@@ -51,12 +51,12 @@ export const HomeView: React.FC<HomeViewProps> = ({
               }}
             >
               {/* Project Thumbnail */}
-              <div className="w-full aspect-[16/10] rounded overflow-hidden border border-[#ff8a1f]/25 group-hover:border-[#ff8a1f]/70 bg-black/60 mb-2">
+              <div className={`w-full ${project.id === 'animora' ? 'aspect-[3/2]' : 'aspect-[16/10]'} rounded overflow-hidden border border-[#ff8a1f]/25 group-hover:border-[#ff8a1f]/70 bg-black/60 mb-2`}>
                 <OptimizedImage
                   src={project.thumbnail}
                   alt={project.title}
-                  aspectRatio="16/9"
-                  fit="cover"
+                  aspectRatio={project.id === 'animora' ? '3/2' : '16/9'}
+                  fit={project.id === 'animora' ? 'contain' : 'cover'}
                 />
               </div>
 

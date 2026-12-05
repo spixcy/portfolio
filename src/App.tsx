@@ -152,16 +152,12 @@ export function App() {
     }, 450);
   };
 
-  // Scroll to continuous paper feed section
-  const handleScrollToPrinter = () => {
-    const el = document.getElementById('print-feed-section');
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
-
   const handleScrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleScrollToPrinter = () => {
+    document.getElementById('print-feed-section')?.scrollIntoView({ behavior: 'smooth' });
   };
 
   // Keyboard navigation shortcuts
@@ -271,9 +267,9 @@ export function App() {
   }, [crtBaseRoute, laneProjects, selectedProjectId]);
 
   return (
-    <div className="w-full min-h-screen bg-[#070605] flex flex-col items-center p-1 sm:p-2 md:p-2.5 overflow-x-hidden">
+    <div className="w-full min-h-[100svh] bg-[#070605] flex flex-col items-center p-1 sm:p-2 md:p-2.5 overflow-x-hidden">
       {/* 1. SECTION 1: PHYSICAL RETRO WORKSTATION (Occupies the full viewport) */}
-      <div className="w-full h-screen min-h-screen flex flex-col items-stretch justify-start">
+      <div className="w-full h-[calc(100svh-1rem)] min-h-[620px] flex flex-col items-stretch justify-start">
         <MetallicCasing>
           {/* Main CRT Monitor (grid-area: screen) — always renders Work/Home underneath */}
           <CRTDisplay
@@ -355,14 +351,13 @@ export function App() {
         </MetallicCasing>
       </div>
 
-      {/* 2. SECTION 2: CONTINUOUS TRACTOR-FEED PAPER (Scrolls down from bottom slot!) */}
       <ContinuousPrinterPaper
         projects={portfolioData.projects}
         categories={portfolioData.categories}
         systemName={portfolioData.system.name}
-        onSelectProject={(pId) => {
-          setSelectedProjectId(pId);
-          navigateTo(`project/${pId}`);
+        onSelectProject={(projectId) => {
+          setSelectedProjectId(projectId);
+          navigateTo(`project/${projectId}`);
         }}
         onScrollToTop={handleScrollToTop}
       />
@@ -371,6 +366,7 @@ export function App() {
       {currentRoute === 'about' && (
         <FullPageIrisModal
           isClosing={isOverlayClosing}
+          wide
           originX="92%"
           originY="22%"
           exitLabel="EXIT"
@@ -403,7 +399,7 @@ export function App() {
           isClosing={isOverlayClosing}
           originX="56%"
           originY="52%"
-          wide={currentProject.id === 'the-autis' || currentProject.id === 'bonevista'}
+          wide={['the-autis', 'bonevista', 'animora'].includes(currentProject.id)}
           exitLabel={`EXIT TO ${currentProject.categoryLabel.toUpperCase()}`}
           onClose={() => handleCloseOverlay(`work/${currentProject.category}`)}
           rightHeaderSlot={

@@ -24,7 +24,7 @@ export const portfolioData: PortfolioData = {
     // [EDITABLE]: Replace with your professional title
     title: 'Creative Frontend Engineer & Interaction Designer',
     // [EDITABLE]: Replace with your short one-line introduction
-    tagline: 'I build interfaces that move, tools for creative workflows, and interactive digital experiences.',
+    tagline: 'Computer Science and Engineering student at KIIT University, interested in software engineering and building useful products.',
     // [EDITABLE]: Replace with your city / base location
     location: 'BHUBANESWAR, INDIA',
     // [EDITABLE]: Replace with your local timezone
@@ -37,40 +37,30 @@ export const portfolioData: PortfolioData = {
 
   about: {
     heading: 'About',
-    bioIntro: 'Computer Science undergraduate and software developer interested in building useful products, exploring emerging technologies, and creating digital experiences that bring together engineering and creativity.',
+    bioIntro: 'Computer Science and Engineering student at KIIT University, interested in software engineering and building useful products.',
     bioParagraphs: [
-      "I'm Swatha, a Computer Science undergraduate at KIIT University. I enjoy turning ideas into working software, experimenting with unfamiliar technologies, and understanding how things work beyond the surface.",
-      "My interests span full-stack development, application engineering, interactive 3D experiences, computer vision, and creative interfaces. I like working across different parts of a product, from designing an interface and building its backend to figuring out how everything fits together.",
-      "I believe the best way to learn engineering is to build things. That's why most of my learning happens through projects, experiments, debugging, and occasionally breaking things just to understand how they work.",
-      "Some of the things I've worked on include Code Fox, a productivity-focused desktop application; BoneVista, an interactive 3D anatomy and biomechanics workspace; KIMS-Care, a healthcare platform; and The Autis, an independently published game.",
-      "I don't want to limit myself to one particular area of development. I'm interested in understanding the entire process of building software, from the initial idea to the final experience.",
+      "I'm Swatha, a Computer Science and Engineering undergraduate at KIIT University. I enjoy turning ideas into working software and learning how products fit together.",
+      "I've worked on projects across desktop software, healthcare, 3D, games, and playful web interfaces. I'm interested in software engineering and building useful products.",
+    ],
+    coursework: [
+      'Data Structures',
+      'Object-Oriented Programming',
+      'Artificial Intelligence',
+      'Systems Programming',
+      'Software Methodology',
+      'Database Management',
+      'Operating Systems',
+      'Computer Networks',
     ],
     skills: [
-      {
-        category: 'Programming & Computer Science',
-        items: ['C / C++', 'Java', 'Python', 'JavaScript', 'TypeScript', 'C#', 'Data Structures & Algorithms', 'Object-Oriented Programming'],
-      },
-      {
-        category: 'Interface & Application Development',
-        items: ['React', 'Next.js', 'HTML & CSS', 'Flutter / Dart', 'Responsive Web Development', 'Desktop Application Development', 'UI Implementation', 'Interactive Interfaces'],
-      },
-      {
-        category: 'Backend & Data Systems',
-        items: ['Java Spring Boot', 'REST APIs', 'PostgreSQL', 'Supabase', 'DBMS & Database Design', 'Authentication', 'Vite', 'State Management'],
-      },
-      {
-        category: 'Creative & Experimental Development',
-        items: ['Three.js', 'React Three Fiber', 'Unity', 'Blender', 'Computer Vision', 'OpenCV', '3D Visualization', 'Interactive Animation', 'AI / ML Experimentation'],
-      },
-      {
-        category: 'Tools & Workflow',
-        items: ['Git & GitHub', 'VS Code', 'IntelliJ IDEA', 'Android Studio', 'Linux / Ubuntu', 'Figma', 'Postman', 'Docker (Exploring)', 'Kafka (Exploring)'],
-      },
+      { category: 'Languages', items: ['Java', 'Python', 'C/C++', 'JavaScript', 'Dart', 'SQL', 'HTML/CSS'] },
+      { category: 'Developer tools', items: ['Git/GitHub', 'Docker', 'IntelliJ IDEA', 'VS Code', 'Android Studio', 'Maven', 'Linux'] },
+      { category: 'Frameworks', items: ['Spring Boot', 'Spring Security', 'Hibernate/JPA', 'Flutter', 'Tauri'] },
+      { category: 'Databases', items: ['PostgreSQL', 'Supabase'] },
     ],
     highlights: [
       { label: 'EDUCATION', value: 'B.TECH COMPUTER SCIENCE · KIIT UNIVERSITY' },
-      { label: 'DISCIPLINE', value: 'SOFTWARE ENGINEERING & PRODUCT DEVELOPMENT' },
-      { label: 'PRIMARY STACK', value: 'C++ / JAVA / PYTHON / REACT / SPRING BOOT / UNITY / BLENDER / FLUTTER / C# / POSTGRESQL' },
+      { label: 'FOCUS', value: 'SOFTWARE ENGINEERING & PRODUCT BUILDING' },
       { label: 'LOCATION', value: 'BHUBANESWAR, INDIA' },
     ],
     statusStatement: 'SYSTEM STATUS: ACTIVE • CURRENT MODE: BUILDING & EXPERIMENTING • AVAILABILITY: OPEN TO INTERNSHIPS & COLLABORATIONS',
@@ -141,6 +131,34 @@ export const portfolioData: PortfolioData = {
   ],
 
   projects: [
+    // --- INTERFACE PROJECTS ---
+    {
+      id: 'animora',
+      number: '01',
+      title: 'ANIMORA',
+      category: 'interface',
+      categoryLabel: 'Interface',
+      tagline: 'A cozy, frog-themed storefront for playful UI assets, designed to make browsing a little more delightful.',
+      tags: ['React', 'Vite', 'UI Design'],
+      thumbnail: '/images/animora-cover.png',
+      heroImage: '/images/animora-cover.png',
+      featured: true,
+      featuredOrder: 3,
+      actionLabel: 'VISIT ANIMORA',
+      details: {
+        overview: 'Animora is a live storefront concept built around a soft, frog-inspired visual world. The project explores how warm illustration, friendly type, and a clear browsing experience can give a small digital shop its own character.',
+        features: [
+          'A distinctive frog-and-puddle visual identity for a cozy storefront.',
+          'A product browsing experience for playful interface assets.',
+          'A responsive web experience published on Vercel.',
+        ],
+        techStack: ['React', 'Vite', 'CSS', 'Vercel'],
+        links: [
+          { label: 'Visit the live Animora store', url: 'https://animora-psi-neon.vercel.app/', type: 'live' },
+        ],
+      },
+    },
+
     // --- 3D WORKS PROJECTS ---
     {
       id: 'bonevista',

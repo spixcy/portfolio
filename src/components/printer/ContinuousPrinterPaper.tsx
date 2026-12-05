@@ -18,11 +18,6 @@ export const ContinuousPrinterPaper: React.FC<ContinuousPrinterPaperProps> = ({
   onSelectProject,
   onScrollToTop,
 }) => {
-  const handlePrint = () => {
-    soundEffects.playPrinterStep();
-    window.print();
-  };
-
   const handleProjectClick = (projectId: string) => {
     soundEffects.playButtonClick();
     onSelectProject(projectId);
@@ -61,13 +56,6 @@ export const ContinuousPrinterPaper: React.FC<ContinuousPrinterPaperProps> = ({
 
             {/* Quick Actions Bar */}
             <div className="no-print mt-4 pt-3 border-t border-[#c4beaf] flex items-center justify-between text-xs">
-              <button
-                onClick={handlePrint}
-                className="px-3 py-1.5 rounded font-bold bg-[#ff8a1f] hover:bg-[#ff9e3d] text-black shadow-sm transition-all flex items-center gap-1.5 cursor-pointer"
-                title="Print on actual printer or export PDF"
-              >
-                <span>🖨️ SEND TO PRINTER (PDF)</span>
-              </button>
               <button
                 onClick={onScrollToTop}
                 className="px-3 py-1.5 rounded font-bold bg-[#3b362c] hover:bg-[#524b3d] text-[#faebda] transition-all cursor-pointer"

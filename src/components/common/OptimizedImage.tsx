@@ -4,7 +4,7 @@ interface OptimizedImageProps {
   src: string;
   alt: string;
   className?: string;
-  aspectRatio?: '16/9' | '4/3' | '1/1' | 'auto';
+  aspectRatio?: '16/9' | '3/2' | '4/3' | '1/1' | 'auto';
   fit?: 'cover' | 'contain';
   priority?: boolean;
 }
@@ -404,6 +404,7 @@ export const OptimizedImage: React.FC<OptimizedImageProps> = ({
 
   const aspectClass =
     aspectRatio === '16/9' ? 'aspect-video' :
+    aspectRatio === '3/2' ? 'aspect-[3/2]' :
     aspectRatio === '4/3' ? 'aspect-[4/3]' :
     aspectRatio === '1/1' ? 'aspect-square' : '';
 

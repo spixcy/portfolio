@@ -62,6 +62,7 @@ export interface PortfolioData {
     heading: string;
     bioIntro: string;
     bioParagraphs: string[];
+    coursework: string[];
     skills: {
       category: string;
       items: string[];

@@ -15,17 +15,17 @@ export const SystemFooter: React.FC<SystemFooterProps> = ({
 }) => {
   const [isMuted, setIsMuted] = useState(soundEffects.getMuted());
 
-  const handlePrintClick = () => {
-    soundEffects.playPrinterStep();
-    onOpenPrint();
-  };
-
   const handleToggleSound = () => {
     const muted = soundEffects.toggleMute();
     setIsMuted(muted);
     if (!muted) {
       soundEffects.playButtonClick();
     }
+  };
+
+  const handleArchiveClick = () => {
+    soundEffects.playButtonClick();
+    onOpenPrint();
   };
 
   return (
@@ -47,19 +47,16 @@ export const SystemFooter: React.FC<SystemFooterProps> = ({
         {isMuted ? '✕ AUDIO' : '♪ AUDIO'}
       </button>
 
-      {/* 4. PRINT ALL WORK Button */}
       <button
-        onClick={handlePrintClick}
+        onClick={handleArchiveClick}
         disabled={!isPoweredOn}
-        className={`chassis-print-feed-btn ${
-          isPoweredOn ? '' : 'opacity-40 cursor-not-allowed'
-        }`}
-        title="Print complete work index on continuous dot-matrix computer stationery"
+        className={`chassis-print-feed-btn ${isPoweredOn ? '' : 'opacity-40 cursor-not-allowed'}`}
+        title="Open the complete work archive"
       >
-        ▼ PRINT ALL WORK
+        ▼ ALL WORK
       </button>
 
-      {/* 5. Far Right Slotted Exhaust Vent (Real Photographic Vent) */}
+      {/* Far Right Slotted Exhaust Vent (Real Photographic Vent) */}
       <div className="chassis-cooling-vent" title="Cooling vent">
         <img
           src="/textures/cooling-vents.png"
